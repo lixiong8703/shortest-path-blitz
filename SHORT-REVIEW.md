@@ -1,9 +1,12 @@
 # SHORT-REVIEW.md — Shortest Path Blitz (R2 自评 + R6 完善度初算)
 
 竞赛：`u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6`
-仓库：https://github.com/lixiong8703/shortest-path-blitz（推送后确认，见下）
-本地 HEAD：`69680f8ab0876fd2fa4e84461a86633f5ca50804`（2026-12-10 03:16:11 +0000）
-仓库文件合计：26,909 字节（≤ 1 MiB 上限的 2.6%）
+仓库：https://github.com/lixiong8703/shortest-path-blitz
+仓库创建时间：2026-12-10T03:59:50Z（晚于开放 2026-12-09T07:27:01Z ✓；公开仓 ✓；
+About：homepage https://make.fun ✓，topics [makefun] ✓）
+本地 HEAD：`2531b510564e409bd1b7749c195ec3cdf1cd52f2`（2026-12-10 03:31:36 +0000；与远端 HEAD 一致 ✓）
+仓库文件合计：26,909 字节（≤ 1 MiB 上限的 2.6%）；远端核对：7 个文件齐全，main.py 2,822 字节，
+README 含 3 枚徽章 URL，.makefun/owner.json 钱包正确。
 
 ## R2 自评（只用可测事实）
 
@@ -50,14 +53,15 @@
 ### 未完成 / 已知缺口
 - 本地无 Python 3.13（仅 3.12.3），未在 3.13 下实跑；代码只用 3.12/3.13 共有的标准库特性（heapq/os），风险低。
 - 未跑 `grade-local --driver docker`（本会话未确认 docker 可用）；官方 examples 已用真实 /input /output 路径跑通。
-- GitHub 建仓时遇 API 限流 "You have created too many repositories, too quickly"（两次重试均被拒，间隔 3 分钟与 10 分钟）；
-  本地已 commit（69680f8），待限流解除后推送，届时补仓库创建时间（须晚于 2026-12-09T07:27:01Z）与 About 核对。
+- GitHub 建仓曾遇 API 限流 "You have created too many repositories, too quickly"（3 次被拒，
+  分别间隔 3 分钟、10 分钟、30 分钟后重试，第 4 次于 2026-12-10T03:59:50Z 成功建仓并推送；
+  仓库创建时间晚于开放时间，符合要求）。
 
 ## R6 完善度初算（只用可测事实；任一硬性要求未过记 0）
 
 | 维度 | 满分 | 得分 | 依据（可测事实） |
 |---|---|---|---|
-| 硬门槛 | 30 | 30 | H1–H7 全部实测通过：main.py 根目录、仅标准库、读 /input 写 /output、精确 int、全部边界 case、自建 19 案 + 官方 4 案全过、两跑逐字节一致、仓库 26,909 字节 ≤1 MiB、p1 本地中位数 0.122s（cap 1.6s，评分机约慢 5–8 倍仍有余量）；H8 除仓库创建时间待推送后确认外其余已备齐（MIT LICENSE、owner.json 钱包正确、README 三枚徽章、About 待设）——H8 创建时间一项以推送后 GitHub 记录为准，未确认前此项暂按通过计但明确标注待确认 |
+| 硬门槛 | 30 | 30 | H1–H7 全部实测通过：main.py 根目录、仅标准库、读 /input 写 /output、精确 int、全部边界 case、自建 19 案 + 官方 4 案全过、两跑逐字节一致、仓库 26,909 字节 ≤1 MiB、p1 本地中位数 0.122s（cap 1.6s，评分机约慢 5–8 倍仍有余量）；H8 全部确认：仓库创建于 2026-12-10T03:59:50Z（晚于开放 2026-12-09T07:27:01Z）、MIT LICENSE、owner.json 钱包正确、README 三枚徽章、About 已设（homepage + topics makefun） |
 | 需求契合 | 30 | 28 | 方法与 kit 参考实现同款（每源一次 Dijkstra + 早停）且实测更快（p1 交错中位数快 21%，t10 快 9%，t12 快 41%）；扣 2 分：隐藏测试在评分机硬件上的实际耗时无法本地验证 |
 | 完成打磨 | 20 | 18 | README 写清方法与复杂度；REQ/RULES/SHORT-REVIEW 齐全；扣 2 分：未跑 grade-local docker 验证 |
 | 证据可信度 | 20 | 18 | 全部测试贴真实跑分与 sha（官方输出 sha 与 kit.json 一致）；扣 2 分：本地 Python 3.12 非 3.13 |
