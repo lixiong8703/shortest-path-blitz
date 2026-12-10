@@ -21,7 +21,8 @@ from heapq import heappop, heappush
 
 def main():
     in_dir = "/input"
-    name = os.listdir(in_dir)[0]
+    names = sorted(n for n in os.listdir(in_dir) if n.endswith(".in"))
+    name = names[0]
     stem = name[:-3] if name.endswith(".in") else name
     with open(os.path.join(in_dir, name), "rb") as f:
         data = f.read()

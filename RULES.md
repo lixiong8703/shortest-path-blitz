@@ -44,14 +44,14 @@ bundle_sha256 `e9c92dba5448075ba027e3c46cf871ba7aeee804458434394381cc974e473b1b`
 | R8 | 隐藏 cap：8 组 1.65s，小图组 1.2s，无边组 0.6s，含 Python 启动 | RULES "Each test has a time cap" | 本地 practice 目标 ≤0.1s（评分机约慢 5–8 倍） | 待验 |
 | R9 | 每 run 1 CPU、1024 MB、无 swap、≤64 进程、无网络 | RULES "What make.fun adds" | 单进程纯 CPU，无网络调用 | 待验 |
 | R10 | 每 entry 跑两次，两次输出逐字节相同 | RULES 同上 | 确定性算法；两跑 sha256 对照（见 SHORT-REVIEW） | 待验 |
-| R11 | 仓库 ≤1 MiB，source only；禁编译/二进制/minified/生成/lock；禁 WASM/原生模块/共享库；运行代码全在仓内 | competition.yaml harness / RULES "Everything your entry runs" | 仅 main.py + README + LICENSE + .makefun/owner.json + REQ/RULES/SHORT-REVIEW；无二进制 | 待验 |
+| R11 | 仓库 ≤1 MiB，source only；禁编译/二进制/minified/生成/lock；禁 WASM/原生模块/共享库；运行代码全在仓内 | competition.yaml harness / RULES "Everything your entry runs" | 仅 main.py + README + LICENSE + .makefun/owner.json + REQ/RULES/SHORT-REVIEW；无二进制；仓库合计 46955 字节（R4 修订后实测，含 SHORT-REVIEW.md） | 待验 |
 | R12 | 仓库创建于 2026-12-09T07:27:01Z 之后 | competition.yaml submission_rule | gh 创建公开仓，创建时间以 GitHub 记录为准 | 待验 |
 | R13 | LICENSE 须 OSI 批准（用 MIT） | RULES "Before you submit" | LICENSE MIT（SPDX MIT） | 待验 |
 | R14 | `.makefun/owner.json` = {"wallet": "E9f9Gt8EPibbRZK2NgMc8FeaN5J8rb7jJf5r3t4DC36q"} | RULES "The claim file" | 首 commit 即含该文件 | 待验 |
 | R15 | README 含三枚 live 徽章：badge/<slug>.svg + badge/<slug>/lixiong8703/shortest-path-blitz/rank.svg + reward.svg，均链到 make.fun 页面，无 {owner} 占位符 | RULES "Enter" step 4 | README 按 btc-tomorrow-sharpest 范例格式写 | 待验 |
 | R16 | GitHub About：homepage https://make.fun，topics 含 makefun | RULES "Enter" step 4 | gh repo edit 设置 | 待验 |
 | R17 | 每人每天 ≤5 次提交；Force_Last | competition.yaml submission_rule | 本单 R2 不提交，由协调者/主会话提交 | — |
-| R18 | transcripts_required=true；transcripts 须覆盖 ≥30% 行、≥5 assistant turns、≥2 次文件修订、main.py 至少一行 authored | RULES "The transcript gate" | 录制已启动（见 SHORT-REVIEW 记录 id）；main.py 分两轮写入，第二轮做真实修订 | 待验 |
+| R18 | transcripts_required=true；transcripts 须覆盖 ≥30% 行、≥5 assistant turns、≥2 次文件修订、main.py 至少一行 authored | RULES "The transcript gate" | record 被服务器 HTTP 400 拒绝（本竞赛不接受 record 录制，transcripts 走 bundle 上传；见 SHORT-REVIEW 记录）；main.py 分两轮写入，第二轮做真实修订 | 待验 |
 | R19 | 评分：gate 全过 + CPU 时间 trimmed mean（5 轮去头尾，扣 null-entry 中位数）；前 9 名进 heat；后来者须 95% 置信更快 | competition.yaml resolution | 不影响代码；优化方向见 REQ.md S2 | — |
 | R20 | 反作弊：wall/CPU 中位数比 >1.15× house baseline 则拒计时 | competition.yaml resolution | 纯 CPU 计算，无 sleep | 待验 |
 

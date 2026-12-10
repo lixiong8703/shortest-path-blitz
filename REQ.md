@@ -86,7 +86,7 @@ RULES.txt 开头已读：无取消/终止通知，竞赛正常进行。kit 状�
 - H4 按源分组、每源一次 Dijkstra、目标全 settle 即停；平行边/自环/0 权边全部正确处理。
 - H5 边界 case 全过（自环、平行边、0 权环、s==t、M=0、全不可达、超 2^53 大答案）。
 - H6 仓库 ≤1 MiB、source only；两次运行输出逐字节相同。
-- H7 每案 wall time 在 cap 内（含 Python 启动；评分机慢 5–8 倍，practice 目标本地 ≤0.1s 才有余量）。
+- H7 每案 wall time 在 cap 内（含 Python 启动；评分机慢 5–8 倍，practice 目标本地 ≤0.1s 才有余量）。（注：p1 本地中位数 0.122s 略高于自定 ≤0.1s 目标，自定目标未达成，但 cap 余量充足——评分机估算 0.22–0.32s vs cap 1.6s，不构成门槛风险。）
 - H8 仓库创建于 2026-12-09T07:27:01Z 之后；MIT LICENSE；owner.json 钱包正确；
   README 三枚 live 徽章；About（homepage + topics）已设。
 

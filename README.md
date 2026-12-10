@@ -49,8 +49,12 @@ subgraph; memory O(N + M + Q).
   0/1/2-weight grid, 20,000-node chain) all pass against an independent
   oracle (Bellman-Ford on small cases, a separately written Dijkstra on
   large ones), with two runs byte-identical.
-- On this machine the practice case runs in ~0.12 s (median, interleaved
-  against a clone of the kit's described reference at ~0.16 s).
+- On this machine the practice case runs in ~0.12 s (median), faster than
+  a reference clone written by us from the kit's description (~0.16 s
+  median, interleaved). The clone is not the kit's actual reference program
+  (the kit ships no reference code): the p1 gap (~21%) and the t10 gap
+  (~9%) both fall inside the ±30% shared-CPU noise on this machine, so only
+  the t12 gap (~41%, from (s,t) caching) is a credible speed advantage.
 
 ## Files
 
